@@ -22,6 +22,15 @@ OUT = ROOT / "es" / "index.html"
 T = [
     # head
     ('<html lang="en">', '<html lang="es">'),
+    # the Spanish page names itself; hreflang alternates and the JSON-LD Person stay as in index.html
+    ('<link rel="canonical" href="https://franciscorichter.github.io/">',
+     '<link rel="canonical" href="https://franciscorichter.github.io/es/">'),
+    ('<meta property="og:url" content="https://franciscorichter.github.io/">',
+     '<meta property="og:url" content="https://franciscorichter.github.io/es/">'),
+    ('<meta property="og:locale" content="en_GB">\n<meta property="og:locale:alternate" content="es_ES">',
+     '<meta property="og:locale" content="es_ES">\n<meta property="og:locale:alternate" content="en_GB">'),
+    ('content="Portrait of Francisco Richter Mendoza"', 'content="Retrato de Francisco Richter Mendoza"'),
+    # the description below is also the og:description and twitter:description
     ('content="Francisco Richter Mendoza works on statistical inference for systems we only see in part: species diversification from trees of living species, causal regularization, and applications in astronomy, ecology, public health and education. Università della Svizzera italiana, Lugano."',
      'content="Francisco Richter Mendoza trabaja en inferencia estadística para sistemas que solo vemos en parte: la diversificación de especies a partir de árboles de especies vivas, la regularización causal y aplicaciones en astronomía, ecología, salud pública y educación. Università della Svizzera italiana, Lugano."'),
     # language switch

@@ -19,6 +19,31 @@ Personal academic site of Francisco Richter Mendoza, served by GitHub Pages at
 | `liceo-probability/` | Interactive probability-paradoxes page for students at the Liceo di Lugano |
 | `images/`, `files/` | Older assets, kept so existing links keep working |
 
+## Search and measurement
+
+| File | What it does |
+|---|---|
+| `robots.txt` | Allows every crawler and points to the sitemap |
+| `sitemap.xml` | The English and Spanish pages, each with `hreflang` alternates (en, es, x-default). Update `lastmod` when the content changes |
+| `google9998e8f936124a91.html` | Google Search Console ownership file (HTML-file method); its content is fixed by Google, leave it as is |
+
+The `<head>` of `index.html` carries a self-referencing canonical, `hreflang` alternates, Open
+Graph and Twitter card tags (image: `images/portrait.jpg`) and a JSON-LD `Person` (name,
+affiliation, PhD, ORCID, Scholar, Scopus, GitHub, franciscorichter.com). `tools/build-es.py`
+gives the Spanish page its own canonical, `og:url`, `og:locale` and description; the
+alternates and the `Person` are the same on both pages. No email, phone or ID number goes
+into metadata.
+
+Visits are counted by Umami, self-hosted on whitebox: no cookies, no IP addresses stored.
+The tracker is the last `<script>` in the head; its `data-website-id`
+(`36c7e4fc-22e0-403f-876b-7d48f2c41624`) is the site's id in Umami, and
+`data-domains="franciscorichter.github.io"` keeps local previews out of the counts. The
+script and its send endpoint are public through whitebox's Tailscale Funnel
+(`https://whitebox.tailf2ef50.ts.net:10000/medicion/`). To see the visits, open the Umami
+panel at <https://whitebox.tailf2ef50.ts.net:8821> from a machine on the tailnet.
+`liceo-probability/` is a classroom tool not linked from the site; it carries no tracker and is
+not in the sitemap.
+
 ## The header tree
 
 A constant-rate birth–death process (speciation 1.0, extinction 0.55) simulated
