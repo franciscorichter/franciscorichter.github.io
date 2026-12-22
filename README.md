@@ -37,7 +37,11 @@ into metadata.
 Visits are counted by Umami, self-hosted on whitebox: no cookies, no IP addresses stored.
 The tracker is the last `<script>` in the head; its `data-website-id`
 (`36c7e4fc-22e0-403f-876b-7d48f2c41624`) is the site's id in Umami, and
-`data-domains="franciscorichter.github.io"` keeps local previews out of the counts. The
+`data-domains="franciscorichter.github.io"` keeps local previews out of the counts. The tag is
+`async`, not `defer`: deferred scripts run in order, so a tracker that does not answer would
+hold back `assets/site.js`. On a machine in the tailnet the host name resolves to whitebox's
+100.x address, and Chrome holds that request for its local-network permission; with `async`
+the page works and that visit is simply not counted. The
 script and its send endpoint are public through whitebox's Tailscale Funnel
 (`https://whitebox.tailf2ef50.ts.net:10000/medicion/`). To see the visits, open the Umami
 panel at <https://whitebox.tailf2ef50.ts.net:8821> from a machine on the tailnet.
